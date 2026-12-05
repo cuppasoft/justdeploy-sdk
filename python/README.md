@@ -154,29 +154,6 @@ current = justdeploy.mail.get(mail["id"])
 
 Use one `idempotency_key` per operation. A retry keeps its key and content; each new password reset needs a new key. The same key with different content is rejected with 409. SDK input uses `sender`; REST input and returned records use `from`. `delivered` means the receiving server accepted the message, not inbox placement. See the shared [Mail and tracking rules](../README.md#request-behavior).
 
-## Existing Production management methods
-
-These methods remain available in the published SDK for existing Production apps.
-They return `403` in Development. Use MCP for new resource-discovery and schema workflows.
-Async clients expose the same methods with `await`.
-
-```python
-databases = justdeploy.databases.list()
-tables = justdeploy.databases.list_tables(database_id)
-table = justdeploy.databases.create_table(
-    database_id,
-    {"name": "orders", "columns": [{"name": "customer", "type": "string", "nullable": False}]},
-)
-justdeploy.databases.update_table(database_id, "orders", {"add": [{"name": "paid", "type": "boolean", "default": False}]})
-justdeploy.databases.delete_table(database_id, "orders")
-storages = justdeploy.storages.list()
-files = justdeploy.storages.list_files(storage_id, limit=50)
-mails = justdeploy.mail.list(limit=50)
-```
-
-For lists that support pagination, pass `nextCursor` as `cursor` until it is None;
-there is no `next_cursor` response key.
-
 ## Errors and cancellation
 
 Handle SDK failures with `JustDeployError`. API errors expose `status`, `retry_after`, `request_id`, and `details`. For diagnostics, record only `status` and `request_id`, not the whole error, request, SQL, file contents, or credentials. Cancellation does not prove a write was rolled back. Authentication and API time limits are separate; see [request behavior](../README.md#request-behavior).

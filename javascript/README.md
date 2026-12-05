@@ -138,29 +138,6 @@ const current = await justdeploy.mail.get(mail.id);
 
 Use one `idempotencyKey` per operation. A retry keeps its key and content; each new password reset needs a new key. The same key with different content is rejected with 409. SDK input uses `sender`; REST input and returned records use `from`. `delivered` means the receiving server accepted the message, not inbox placement. See the shared [Mail and tracking rules](../README.md#request-behavior).
 
-## Existing Production management methods
-
-These methods remain available in the published SDK for existing Production apps.
-They return `403` in Development. Use MCP for new resource-discovery and schema workflows.
-
-```ts
-const databases = await justdeploy.databases.list();
-const tables = await justdeploy.databases.listTables(databaseId);
-const table = await justdeploy.databases.createTable(databaseId, {
-  name: 'orders',
-  columns: [{ name: 'customer', type: 'string', nullable: false }],
-});
-await justdeploy.databases.updateTable(databaseId, 'orders', {
-  add: [{ name: 'paid', type: 'boolean', default: false }],
-});
-await justdeploy.databases.deleteTable(databaseId, 'orders');
-const storages = await justdeploy.storages.list();
-const files = await justdeploy.storages.listFiles(storageId, { limit: 50 });
-const mails = await justdeploy.mail.list({ limit: 50 });
-```
-
-For lists that support pagination, pass `nextCursor` as `cursor` until it is null.
-
 ## Errors and cancellation
 
 Handle SDK failures with `JustDeployError`. API errors expose `status`, `retryAfter`, `requestId`, and `details`. For diagnostics, record only `status` and `requestId`, not the whole error, request, SQL, file contents, or credentials. Cancellation does not prove a write was rolled back. Authentication and API time limits are separate; see [request behavior](../README.md#request-behavior).
@@ -171,7 +148,9 @@ Methods that accept request options support an `AbortSignal`:
 
 ```ts
 const controller = new AbortController();
-const databases = await justdeploy.databases.list({ signal: controller.signal });
+const result = await justdeploy.databases.query(databaseId, 'SELECT * FROM orders', {
+  signal: controller.signal,
+});
 ```
 
 The SDK may refresh authentication and repeat one failed `GET` once. It never automatically repeats a mutation.
