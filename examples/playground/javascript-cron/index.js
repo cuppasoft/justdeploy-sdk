@@ -85,7 +85,7 @@ exports.handler = async () => {
     }
 
     const result = {
-      sdk: 'javascript/0.2.3',
+      sdk: 'javascript/0.2.4',
       databaseDml: true,
       storageStreaming: true,
       mailIdempotency: true,

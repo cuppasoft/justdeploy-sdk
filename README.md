@@ -2,7 +2,7 @@
 
 Official server-side SDKs for [JustDeploy](https://www.justdeploy.ai).
 
-> Version `0.2.3` is available on [npm](https://www.npmjs.com/package/@justdeploy/sdk/v/0.2.3) and [PyPI](https://pypi.org/project/justdeploy-sdk/0.2.3/).
+> Version `0.2.4` is available on [npm](https://www.npmjs.com/package/@justdeploy/sdk/v/0.2.4) and [PyPI](https://pypi.org/project/justdeploy-sdk/0.2.4/).
 >
 > The current release is supported in Production, including bound query values and browser-direct upload preparation. Local applications use Credential environment variables; deployed web, API, and cron applications can use automatic identity. Development remains limited to Playground.
 
@@ -18,14 +18,14 @@ Both packages cover Database, Storage, and Mail. They are for server application
 ## Install
 
 ```bash
-npm install @justdeploy/sdk@0.2.3
+npm install @justdeploy/sdk@0.2.4
 ```
 
 ```bash
-python -m pip install justdeploy-sdk==0.2.3
+python -m pip install justdeploy-sdk==0.2.4
 ```
 
-To upgrade an existing app, update its dependency declaration and any lockfile to `0.2.3`, then deploy that source. The server continues to support previous SDK versions.
+To upgrade an existing app, update its dependency declaration and any lockfile to `0.2.4`, then deploy that source. The server continues to support previous SDK versions.
 
 ## Use your connected AI for setup
 
@@ -35,8 +35,11 @@ JustDeploy to approve access. Then ask your AI to prepare the database, file sto
 or email your app needs. [Plugin setup and recovery](https://www.justdeploy.ai/docs/mcp)
 contains the current steps; no deployment guide or personal token needs to be copied.
 
-The Plugin lets your AI manage JustDeploy. This SDK lets your **application** work with
-its data. Give your app the resource IDs your AI selected through server environment
+The Plugin lets your AI manage JustDeploy, including project custom domains.
+Registering a project address and changing its DNS records are separate actions.
+In Development, your AI can also manage DNS records for domains purchased through
+JustDeploy. This SDK lets your **application** work with its data.
+Give your app the resource IDs your AI selected through server environment
 variables, and keep the file and mail IDs returned by its requests. Never put your
 personal Plugin token or OAuth session in the app.
 

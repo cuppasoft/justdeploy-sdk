@@ -16,10 +16,13 @@ In Development and Production, resource lists and table-management methods retur
 `403`; use your connected AI through MCP for those operations. The runtime examples below use IDs supplied through
 server environment variables and tables already prepared through MCP.
 
+Use MCP to register project custom domains. In Development, MCP also lets you manage
+DNS records for domains purchased through JustDeploy as a separate action.
+
 ## Install
 
 ```bash
-python -m pip install justdeploy-sdk==0.2.3
+python -m pip install justdeploy-sdk==0.2.4
 ```
 
 ## Client
