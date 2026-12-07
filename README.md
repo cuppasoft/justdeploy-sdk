@@ -2,7 +2,7 @@
 
 Official server-side SDKs for [JustDeploy](https://www.justdeploy.ai).
 
-> Version `0.2.4` is available on [npm](https://www.npmjs.com/package/@justdeploy/sdk/v/0.2.4) and [PyPI](https://pypi.org/project/justdeploy-sdk/0.2.4/).
+> SDK `0.2.5` · [npm release](https://www.npmjs.com/package/@justdeploy/sdk/v/0.2.5) · [PyPI release](https://pypi.org/project/justdeploy-sdk/0.2.5/)
 >
 > The current release is supported in Production, including bound query values and browser-direct upload preparation. Local applications use Credential environment variables; deployed web, API, and cron applications can use automatic identity. Development remains limited to Playground.
 
@@ -18,14 +18,14 @@ Both packages cover Database, Storage, and Mail. They are for server application
 ## Install
 
 ```bash
-npm install @justdeploy/sdk@0.2.4
+npm install @justdeploy/sdk@0.2.5
 ```
 
 ```bash
-python -m pip install justdeploy-sdk==0.2.4
+python -m pip install justdeploy-sdk==0.2.5
 ```
 
-To upgrade an existing app, update its dependency declaration and any lockfile to `0.2.4`, then deploy that source. The server continues to support previous SDK versions.
+To upgrade an existing app, update its dependency declaration and any lockfile to `0.2.5`, then deploy that source. The server continues to support previous SDK versions.
 
 ## Use your connected AI for setup
 
@@ -37,8 +37,8 @@ contains the current steps; no deployment guide or personal token needs to be co
 
 The Plugin lets your AI manage JustDeploy, including project custom domains.
 Registering a project address and changing its DNS records are separate actions.
-In Development, your AI can also manage DNS records for domains purchased through
-JustDeploy. This SDK lets your **application** work with its data.
+Your AI can manage DNS records for domains purchased through JustDeploy in both
+environments. This SDK lets your **application** work with its data.
 Give your app the resource IDs your AI selected through server environment
 variables, and keep the file and mail IDs returned by its requests. Never put your
 personal Plugin token or OAuth session in the app.
@@ -130,7 +130,9 @@ Credentials and deployment identities are organization-scoped rather than isolat
 - A successful delete accepts the deletion. GET/list metadata may update later; an immediate stale read does not make the delete a failure. For cleanup verification, recheck the same ID after a short delay.
 - Mail uses SDK input `sender`; REST input and response records use `from`. A retry of one operation uses the same idempotency key and content; a new password reset needs a new key. The same key with changed content is rejected with 409. `delivered` means recipient-server acceptance, not inbox placement.
 
-Mail is sent through Amazon SES. Keep the console's DKIM CNAME records while using JustDeploy Mail. The default envelope sender uses an amazonses.com domain; adding SPF to the visible From domain does not change that path. HTML mail includes an open-tracking image with no per-message off option. `openedAt` can be affected by image blocking and preloading, so it is not proof that a person read the message.
+Before calling `mail.send`, ask your connected AI to register the sending domain, add the three DKIM CNAME records in a separate DNS step, and confirm that the domain is verified. Use the Domains tools for JustDeploy-managed DNS, or add the records at your DNS provider. [Email setup](https://www.justdeploy.ai/docs/email)
+
+Mail is sent through Amazon SES. Keep the published DKIM CNAME records while using JustDeploy Mail. The default envelope sender uses an amazonses.com domain; adding SPF to the visible From domain does not change that path. HTML mail includes an open-tracking image with no per-message off option. `openedAt` can be affected by image blocking and preloading, so it is not proof that a person read the message.
 
 Authentication and API deadlines are separate, not a single 30-second total-call budget. An app deadline must account for both. Node.js request signals do not cancel the shared authentication exchange, and cancellation never proves a server write was rolled back. Do not remove all deadlines or automatically retry writes to hide a timeout.
 

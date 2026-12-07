@@ -16,13 +16,13 @@ In Development and Production, resource lists and table-management methods retur
 `403`; use your connected AI through MCP for those operations. The runtime examples below use IDs supplied through
 server environment variables and tables already prepared through MCP.
 
-Use MCP to register project custom domains. In Development, MCP also lets you manage
-DNS records for domains purchased through JustDeploy as a separate action.
+Use MCP to register project custom domains and manage the DNS records for domains
+purchased through JustDeploy. These are separate actions.
 
 ## Install
 
 ```bash
-python -m pip install justdeploy-sdk==0.2.4
+python -m pip install justdeploy-sdk==0.2.5
 ```
 
 ## Client
@@ -142,6 +142,9 @@ Transfer failures are safe SDK errors, not unchanged exceptions from your byte s
 A successful delete accepts the deletion. GET/list metadata may update later; an immediate stale read does not make the delete a failure. For cleanup verification, recheck the same ID after a short delay.
 
 ## Mail
+
+Register the sending domain with your connected AI, then add its DKIM records in
+the separate DNS step. Use a verified sender before calling `mail.send`. [Email setup](https://www.justdeploy.ai/docs/email)
 
 ```python
 mail = justdeploy.mail.send(
